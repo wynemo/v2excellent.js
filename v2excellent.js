@@ -191,9 +191,11 @@ function fillComments(jqDom) {
       mentioned: (function() {
         var mentionedNames = [];
         $(o)
-          .find('div.reply_content>a[href^="/member/"]:not("dark")')
+          // Markdown replies wrap mentions in .markdown_body and paragraphs.
+          // Search all descendants so both plain and Markdown replies stack.
+          .find('div.reply_content a[href^="/member/"]')
           .each(function(i, o) {
-            mentionedNames.push(o.innerHTML);
+            mentionedNames.push($(o).text().trim());
           });
         return mentionedNames;
       })(),
